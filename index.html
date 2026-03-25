@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Full Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        window.onload = function() {
+            showPage('home');
+        };
+    </script>
+<style>
+/* Automatic slideshow animation for pictures */
+.auto-slide {
+    animation: slideShow 9s infinite;
+}
+
+@keyframes slideShow {
+    0% { opacity: 0.3; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.3; transform: scale(0.95); }
+}
+</style>
+    <!-- Font Awesome for Social Media Logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">My HTML Website</h1>
+            <div class="space-x-4">
+                <button onclick="showPage('home')" class="hover:text-blue-400">Home</button>
+                <button onclick="showPage('about')" class="hover:text-blue-400">About</button>
+                <button onclick="showPage('services')" class="hover:text-blue-400">Services</button>
+                <button onclick="showPage('contact')" class="hover:text-blue-400">Contact</button>
+                <button onclick="showPage('login')" class="hover:text-blue-400">Login/Register</button>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Home Page -->
+    <section id="home" class="page container mx-auto p-6">
+        <h2 class="text-3xl font-bold mb-4">PASCHAL'S PLATFOM</h2>
+        <p class="text-lg mb-4">WELLCOME</p>
+
+        <!-- Display Pictures -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <img class="auto-slide "src="c:\Users\paschal\Downloads\abdelkader1001-VbWx81bYhsc-unsplash.jpg" alt="Picture 1" class="rounded-2xl shadow">
+            <img class="auto-slide "src="c:\Users\paschal\Downloads\bear-lissimo-5-sL51_APgI-unsplash.jpg" alt="Picture 2" class="rounded-2xl shadow">
+            <img class="auto-slide "src="c:\Users\paschal\Downloads\keegan-houser--Q_t4SCN8c4-unsplash.jpg" alt="Picture 3" class="rounded-2xl shadow">
+        </div>
+
+        <!-- Short Video -->
+        <video controls autoplay loop muted class="w-full max-w-xl rounded-2xl shadow">
+            <source src="c:\Users\paschal\Downloads\4301618-hd_1920_1080_30fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page container mx-auto p-6 hidden">
+        <h2 class="text-3xl font-bold mb-4">About Us</h2>
+        <p class="text-lg mb-4">We provide professional services to our clients.</p>
+
+        <!-- About Pictures -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <img class="auto-slide "src="c:\Users\paschal\Downloads\muhammad-kamran-khan-zo_udYMcaVc-unsplash.jpg" alt="About Picture 1" class="rounded-2xl shadow">
+            <img class="auto-slide "src="c:\Users\paschal\Downloads\thomas-bennie-lxziZx-TfSo-unsplash.jpg" alt="About Picture 2" class="rounded-2xl shadow">
+        </div>
+
+        <!-- About Short Video -->
+        <video controls autoplay loop muted class="w-full max-w-xl rounded-2xl shadow">
+            <source src="d:\Western jazz - Rosa(mganga aliyekupa dawa ni adui yangu)(360P).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="page container mx-auto p-6 hidden">
+        <h2 class="text-3xl font-bold mb-4">Our Services</h2>
+        <ul class="list-disc ml-6 text-lg mb-6">
+            <li>Web Development</li>
+            <li>Mobile App Development</li>
+            <li>Database Design</li>
+            <li>IT Support</li>
+        </ul>
+
+        <!-- Services Video -->
+        <h3 class="text-2xl font-semibold mb-2">Watch Our Services Video</h3>
+        <video controls autoplay loop muted class="w-full max-w-2xl rounded-2xl shadow">
+            <source src="d:\👊🏻༒☬𝓡𝓮𝓷𝓩☬༒👊🏻_s short video with ♬ original sound - 👊🏻༒☬𝓡𝓮𝓷𝓩☬༒👊🏻(MP4).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page container mx-auto p-6 hidden">
+        <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+        <form onsubmit="sendMessage(event)" class="grid gap-4 max-w-md">
+            <input type="text" placeholder="Your Name" required class="border p-2 rounded-xl">
+            <input type="email" placeholder="Your Email" required class="border p-2 rounded-xl">
+            <textarea placeholder="Your Message" rows="4" required class="border p-2 rounded-xl"></textarea>
+            <button type="submit" class="bg-blue-600 text-white p-2 rounded-2xl hover:bg-blue-700">
+                Send Message
+            </button>
+        </form>
+    </section>
+
+    <!-- Login/Register Page -->
+    <section id="login" class="page container mx-auto p-6 hidden">
+        <h2 class="text-3xl font-bold mb-4">Login / Register</h2>
+
+        <!-- Register Form -->
+        <div class="mb-8">
+            <h3 class="text-2xl font-semibold mb-2">Register</h3>
+            <form onsubmit="registerUser(event)" class="grid gap-4 max-w-md">
+                <input type="text" id="regUsername" placeholder="Username" required class="border p-2 rounded-xl">
+                <input type="password" id="regPassword" placeholder="Password" required class="border p-2 rounded-xl">
+                <button type="submit" class="bg-green-600 text-white p-2 rounded-2xl hover:bg-green-700">
+                    Register
+                </button>
+            </form>
+        </div>
+
+        <!-- Login Form -->
+        <div>
+            <h3 class="text-2xl font-semibold mb-2">Login</h3>
+            <form onsubmit="loginUser(event)" class="grid gap-4 max-w-md">
+                <input type="text" id="loginUsername" placeholder="Username" required class="border p-2 rounded-xl">
+                <input type="password" id="loginPassword" placeholder="Password" required class="border p-2 rounded-xl">
+                <button type="submit" class="bg-blue-600 text-white p-2 rounded-2xl hover:bg-blue-700">
+                    Login
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Social Media Bar with Logos -->
+    <div class="bg-white text-center p-6 shadow-inner">
+        <h3 class="text-2xl font-bold mb-4">Connect With Paschal</h3>
+        <div class="flex justify-center gap-8 text-3xl">
+            <a href="https://www.instagram.com/" target="_blank" class="text-pink-600 hover:scale-110 transition">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/255788446742" target="_blank" class="text-green-600 hover:scale-110 transition">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" class="text-blue-700 hover:scale-110 transition">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" class="text-black hover:scale-110 transition">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center p-4 mt-auto">
+        <p>ENJOY OUR SERVICES | Follow us on Instagram, WhatsApp, Facebook and TikTok</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/255788446742" target="_blank"
+       class="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-600">
+        WhatsApp Us
+    </a>
+
+    <script>
+        function registerUser(event) {
+            event.preventDefault();
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            localStorage.setItem(username, password);
+            alert('Registration successful!');
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const storedPassword = localStorage.getItem(username);
+
+            if (storedPassword === password) {
+                alert('Login successful!');
+                showPage('home');
+            } else {
+                alert('Invalid username or password');
+            }
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            alert('Message sent successfully!');
+        }
+    </script>
+
+</body>
+</html>
